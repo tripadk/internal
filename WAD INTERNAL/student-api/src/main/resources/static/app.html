@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="theme-switch-wrap">
+    <span>Dark Mode</span>
+    <label class="theme-switch">
+      <input id="themeToggle" type="checkbox" onchange="toggleTheme()" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="container">
+    <div class="top-bar">
+      <h1>Student Dashboard</h1>
+      <button class="secondary" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <div class="card form-grid">
+      <h2>Add Student</h2>
+      <input id="name" type="text" placeholder="Name" />
+      <input id="email" type="email" placeholder="Email" />
+      <input id="course" type="text" placeholder="Course" />
+      <button onclick="addStudent()">Add Student</button>
+      <p id="appMessage" class="message"></p>
+    </div>
+
+    <div class="card">
+      <div class="table-header">
+        <h2>Students</h2>
+        <button class="secondary" onclick="getStudents()">Refresh</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    initTheme();
+    ensureLoggedIn();
+    getStudents();
+  </script>
+</body>
+</html>
